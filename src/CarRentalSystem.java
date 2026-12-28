@@ -37,6 +37,7 @@ public class CarRentalSystem {
                 found = true;
                 car.rentCar();
                 rentals.remove(r);
+                break;
             }
         }
         if(!found){
@@ -47,9 +48,9 @@ public class CarRentalSystem {
     public void menu(){
         Scanner input = new Scanner(System.in);
         int choice;
-        do{
             System.out.println("Welcome to Car Rental System");
-            System.out.println("Choose your from options: ");
+        do{
+            System.out.println("Choose from options: ");
             System.out.println("1. Rent a car.");
             System.out.println("2. Return a Car.");
             System.out.println("3. Exit.");
@@ -59,7 +60,7 @@ public class CarRentalSystem {
 
             if(choice == 1){
                 System.out.println("Renting a car!");
-                System.out.println("Enter your name: ");
+                System.out.print("Enter your name: ");
 
                 String name = input.next();
 
@@ -97,7 +98,7 @@ public class CarRentalSystem {
                     double price = selectedCar.calculatePrice(days);
                     System.out.println("Rental Information");
                     System.out.println("Customer Id : " + customer.getId());
-                    System.out.println("Cusotmer Name" + customer.getName());
+                    System.out.println("Cusotmer Name : " + customer.getName());
                     System.out.println("Car : " + selectedCar.getCarMake() + "-" +
                                 selectedCar.getModel());
                     System.out.println("Rental days : " + days);
@@ -122,7 +123,7 @@ public class CarRentalSystem {
 
                 Car car = null;
                 for(Car c : cars){
-                    if(c.getCarId() == id){
+                    if(c.getCarId() == id && !c.isCarAvailable()){
                         car = c;
                     }
                 }
@@ -136,11 +137,12 @@ public class CarRentalSystem {
                         if(r.getCar() == car){
                             returnCar(car);
                             returned = true;
+                            break;
                         }
                     }
 
                     if(returned){
-                        System.out.println("Car returened successfully!");
+                        System.out.println("Car returned successfully!");
                     }
                     else{
                         System.out.println("Car was not returned");
