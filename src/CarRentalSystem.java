@@ -116,7 +116,36 @@ public class CarRentalSystem {
                 }
             }
             else if(choice == 2){
-                
+                System.out.println("Returning a car!");
+                System.out.println("Enter the car Id you want to return: ");
+                int id = input.nextInt();
+
+                Car car = null;
+                for(Car c : cars){
+                    if(c.getCarId() == id){
+                        car = c;
+                    }
+                }
+
+                if(car == null){
+                    System.out.println("Invalid Car Id or car is not rented");
+                }
+                else{
+                    boolean returned = false;
+                    for(Rental r : rentals){
+                        if(r.getCar() == car){
+                            returnCar(car);
+                            returned = true;
+                        }
+                    }
+
+                    if(returned){
+                        System.out.println("Car returened successfully!");
+                    }
+                    else{
+                        System.out.println("Car was not returned");
+                    }
+                }
             }
             else if(choice == 3){
                 break;
